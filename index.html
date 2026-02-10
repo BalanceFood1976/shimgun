@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>심근경색 전조증상 자가진단 테스트</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      padding: 30px 20px;
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    h2, p, label, button {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.6s ease forwards;
+    }
+    h2 { font-size: 24px; margin-bottom: 10px; animation-delay: 0.2s; }
+    p { margin-bottom: 20px; font-size: 16px; animation-delay: 0.4s; }
+    label {
+      display: block;
+      margin-bottom: 12px;
+      font-size: 16px;
+    }
+    input[type="checkbox"] { margin-right: 8px; }
+    button {
+      margin-top: 20px;
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: bold;
+      background-color: #d32f2f;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+      transition: all 0.2s ease;
+      animation-delay: 1.4s;
+    }
+    button:hover { background-color: #b71c1c; }
+    button:active { box-shadow: inset 0 2px 4px rgba(0,0,0,0.3); }
+
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    label:nth-of-type(1) { animation-delay: 0.6s; }
+    label:nth-of-type(2) { animation-delay: 0.7s; }
+    label:nth-of-type(3) { animation-delay: 0.8s; }
+    label:nth-of-type(4) { animation-delay: 0.9s; }
+    label:nth-of-type(5) { animation-delay: 1.0s; }
+    label:nth-of-type(6) { animation-delay: 1.1s; }
+    label:nth-of-type(7) { animation-delay: 1.2s; }
+    label:nth-of-type(8) { animation-delay: 1.3s; }
+    label:nth-of-type(9) { animation-delay: 1.4s; }
+    label:nth-of-type(10) { animation-delay: 1.5s; }
+
+    .fade-out {
+      opacity: 0;
+      transition: opacity 0.6s ease-out;
+    }
+  </style>
+</head>
+<body>
+  <h2>심근경색 전조증상 자가진단</h2>
+  <p>최근 1~3개월 내 증상에 해당하는 항목을 체크해보세요.</p>
+
+  <form>
+    <label><input type="checkbox"> 가슴 중앙이 조이거나 쥐어짜는 듯한 통증이 있다</label>
+    <label><input type="checkbox"> 왼쪽 팔, 어깨, 목, 턱으로 통증이 퍼진 적이 있다</label>
+    <label><input type="checkbox"> 가벼운 활동에도 숨이 차다</label>
+    <label><input type="checkbox"> 이유 없이 식은땀이 난다</label>
+    <label><input type="checkbox"> 명치나 상복부가 답답하거나 통증이 있다</label>
+    <label><input type="checkbox"> 최근 극심한 피로감이 지속된다</label>
+    <label><input type="checkbox"> 어지럼증 또는 실신할 것 같은 느낌이 있었다</label>
+    <label><input type="checkbox"> 가슴 통증이 10분 이상 지속된 적이 있다</label>
+    <label><input type="checkbox"> 흡연자이거나 과거 흡연력이 있다</label>
+    <label><input type="checkbox"> 고혈압·당뇨·고지혈증 진단을 받은 적이 있다</label>
+
+    <p>체크 개수에 따라 심근경색 위험도를 확인할 수 있습니다.</p>
+    <button type="button" onclick="checkResult()">결과 확인하기</button>
+  </form>
+
+  <script>
+    function checkResult() {
+      const boxes = document.querySelectorAll('input[type="checkbox"]');
+      let count = 0;
+      boxes.forEach(b => { if (b.checked) count++; });
+
+      let page = '';
+      if (count <= 2) page = 'result-low.html';
+      else if (count <= 5) page = 'result-mid.html';
+      else if (count <= 7) page = 'result-high.html';
+      else page = 'result-veryhigh.html';
+
+      document.body.classList.add('fade-out');
+      setTimeout(() => { location.href = page; }, 600);
+    }
+  </script>
+</body>
+</html>
